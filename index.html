@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script/script.js"></script>
+  <title>Home | Discover Jazan</title>
+  <link rel="stylesheet" href="style/styles.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <!-- Left Side -->
+    <div class="nav-left">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+  
+        <!-- Destination Mega Menu -->
+        <li class="dropdown">
+          <a href="#">Destination</a>
+          <div class="dropdown-mega">
+            <div class="dropdown-left">
+              <ul>
+                <li><a href="beaches.html">Beaches</a></li>
+                <li><a href="destination.html">Mountains</a></li>
+                <li><a href="vallyes.html">Valleys</a></li>
+                <li><a href="historical.html">Historical Places</a></li>
+              </ul>
+            </div>
+  
+            <div class="dropdown-right">
+              <h4>Top Attraction</h4>
+              <div class="photo-cards">
+                <div class="photo-card">
+                  <img src="assets/wadi-lajb3.jpg" alt="Wadi Lajb">
+                  <p>Wadi Lajb</p>
+                </div>
+                <div class="photo-card">
+                  <img src="assets/farsanIsland1.jpeg" alt="Farsan Island">
+                  <p>Farsan Island</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+  
+        <!-- Things To Do Mega Menu -->
+        <li class="dropdown">
+          <a href="#">Things To Do</a>
+          <div class="dropdown-mega">
+            <div class="dropdown-left">
+              <ul>
+                <li><a href="Festivals.html">Festivals and Events</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="#">Restaurants & Cafes</a></li>
+                <li><a href="shopping.html">Shopping</a></li>
+                <li><a href="accomidations.html">Accommodation</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-right">
+              <h4>Top Activities</h4>
+              <div class="photo-cards">
+                <div class="photo-card">
+                  <img src="assets/غوص.jpg" alt="diving">
+                  <p>Diving in Jazan</p>
+                </div>
+                <div class="photo-card">
+                  <img src="assets/hiking jizan.png" alt="hiking">
+                  <p>Hiking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+  
+        <li><a href="#">Plan Your Trip</a></li>
+        <li><a href="Contactus.html">Contact Us</a></li>
+  
+        <!-- More Dropdown -->
+        <li class="dropdown">
+          <a href="#">More</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Useful Info</a></li>
+            <li><a href="FAQ.html">FAQs</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  
+    <!-- Right Side -->
+    <div class="nav-right">
+      <button class="lang-switch"> AR </button>
+      <button class="signup-btn" onclick="signup.html">Sign Up</button>
+    </div>
+  </nav>
+
+<div class="container">
+  <div class="hero-slider">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="card">
+        <div class="carding">
+          <img src="assets/fifa1.jpg" alt="Fifa Mountains 1" class="slide-image">
+          <div class="slide-text">
+            <h1>Fifa <br>
+              Mountains</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          </div>
+        </div>
+        <div class="tag">
+          <button class="book-btn"><span>Book Now</span></button>
+          <button class="learn-btn"><span>Learn More</span></button>
+        </div>
+        <div class="curve1"></div>
+        <div class="curve2"></div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="card">
+        <div class="carding">
+          <img src="assets/جبال-القهر.jpg" alt="Al qahar Mountains" class="slide-image">
+          <div class="slide-text">
+            <h1>Al Qahar <br> Mountains</h1>
+            <p>Discover unique geological wonders millions of years old.</p>
+          </div>
+        </div>
+        <div class="tag">
+          <button class="book-btn"><span>Book Now</span></button>
+          <button class="learn-btn"><span>Learn More</span></button>
+        </div>
+        <div class="curve1"></div>
+        <div class="curve2"></div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="card">
+        <div class="carding">
+          <img src="assets/farsanIsland1.jpeg" alt="Fifa Mountains 3" class="slide-image">
+          <div class="slide-text">
+            <h1>Sunset <br> Views</h1>
+            <p>Experience breathtaking sunsets over the mountain ranges.</p>
+          </div>
+        </div>
+        <div class="tag">
+          <button class="book-btn"><span>Book Now</span></button>
+          <button class="learn-btn"><span>Learn More</span></button>
+        </div>
+        <div class="curve1"></div>
+        <div class="curve2"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="slide-arrow prev">‹</button>
+    <button class="slide-arrow next">›</button>
+  </div>
+</div>
+
+<section class="top-attractions">
+  <div class="attractions-header">
+    <h1>Top Attraction</h1>
+    <a href="#" class="view-all">View All</a>
+  </div>
+
+  <div class="attractions-grid">
+    <a href="/wadi-lajab" class="attraction-item">
+      <div class="image-container">
+        <img src="assets/wadi-lajb3.jpg" alt="Wadi Lajab" class="attraction-image">
+      </div>
+      <h2>Wadi Lajab</h2>
+      <p>Lush canyon with waterfalls and cliffs.</p>
+    </a>
+
+    <a href="/Heritage-Village" class="attraction-item">
+      <div class="image-container">
+        <img src="assets/the-heritage-village-in-jazan-1_crop-760x570.webp" alt="heritage-village" class="attraction-image">
+      </div>
+      <h2>Heritage Village</h2>
+      <p>Traditional buildings and cultural exhibits</p>
+    </a>
+
+    <a href="/Farsan-Island" class="attraction-item">
+      <div class="image-container">
+        <img src="assets/farsanIsland1.jpeg" alt="Farsan Island" class="attraction-image">
+      </div>
+      <h2>Farsan Island</h2>
+      <p>White beaches and rich marine life.</p>
+    </a>
+
+    <a href="/AlDosaryah-Castle" class="attraction-item">
+      <div class="image-container">
+        <img src="assets/قلعة-الدوسرية_٢.png" alt="AlDosaryah Castle" class="attraction-image">
+      </div>
+      <h2>Al Dosatyah Castle</h2>
+      <p>Historic fort overlooking Jazan Port.</p>
+    </a>
+  </div>
+</section>
+
+<section class="tour-booking">
+  <div class="tour-header">
+    <h1>Jazan Tours</h1>
+    <p>Experience the beauty of Jazan with our exclusive tour packages</p>
+  </div>
+
+  <div class="booking-cards">
+    <!-- Card 1 -->
+    <div class="booking-card">
+      <div class="card-image" style="background-image: url('assets/فرسان.jpg')"></div>
+      <div class="card-content">
+        <h3>Farsan Island</h3>
+        <p>Discover crystal-clear waters, coral reefs, and untouched beauty.</p>
+        <div class="price">From <span> 600<img src="assets/Saudi_Riyal_Symbol-1.png" alt="SAR" class="currency-icon"></span></div>
+        <button class="book-now-btn">Book now</button>
+      </div>
+    </div>
+    
+    <!-- Card 2 -->
+    <div class="booking-card">
+      <div class="card-image" style="background-image: url('assets/hikingg.webp')"></div>
+      <div class="card-content">
+        <h3>Hiking in Wadi Lajb</h3>
+        <p>Adventure through a scenic canyon with waterfalls and lush cliffs.</p>
+        <div class="price">From  <span> 1200 <img src="assets/Saudi_Riyal_Symbol-1.png" alt="SAR" class="currency-icon"></span></div>
+        <button class="book-now-btn">Book now</button>
+      </div>
+    </div>
+    
+    <!-- Card 3 -->
+    <div class="booking-card">
+      <div class="card-image" style="background-image: url('assets/غوص.jpg')"></div>
+      <div class="card-content">
+        <h3>Diving in the Red Sea</h3>
+        <p>Explore vibrant marine life and colorful coral reefs underwater.</p>
+        <div class="price"> From <span> 500<img src="assets/Saudi_Riyal_Symbol-1.png" alt="SAR" class="currency-icon"></span></div>
+        <button class="book-now-btn">Book now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="modern-footer">
+  <div class="footer-container">
+    <!-- Contact Block -->
+    <div class="footer-block">
+      <h2>Discover <br> Jazan</h2>
+      <address>
+        Jazan University<br>
+        Jazan, Saudi Arabia<br>
+        Phone: +966 55 728 6638
+      </address>
+    </div>
+
+    <!-- Explore Block -->
+    <div class="footer-block">
+      <h3>EXPLORE</h3>
+      <ul>
+        <li><a href="#">Tour Packages</a></li>
+        <li><a href="#">Destinations</a></li>
+      </ul>
+    </div>
+
+    <!-- Know More Block -->
+    <div class="footer-block">
+      <h3>TRAVEL INFO</h3>
+      <ul>
+        <li><a href="https://www.visitsaudi.com/en/plan-your-trip/visa-regulations">Visa Requirements</a></li>
+        <li><a href="#">Best Time to Visit</a></li>
+        <li><a href="#">Cultural Tips</a></li>
+        <li><a href="#">Transportation</a></li>
+      </ul>
+    </div>
+
+    <!-- About Block -->
+    <div class="footer-block">
+      <h3>Quick Liinks</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Testimonials</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter Block -->
+    <div class="footer-block newsletter-block">
+      <h3>TRAVEL NEWSLETTER</h3>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="legal-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+    <div class="copyright">
+      &copy; JazanUni. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script src="script/script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Select all slides and navigation buttons
+    const slides = document.querySelectorAll('.hero-slider .slide');
+    const prevBtn = document.querySelector('.slide-arrow.prev');
+    const nextBtn = document.querySelector('.slide-arrow.next');
+    let currentSlide = 0;
+    let isTransitioning = false;
+    const transitionDuration = 500; // Should match CSS transition duration
+  
+    // Initialize the slider
+    function initSlider() {
+      slides.forEach((slide, index) => {
+        slide.style.opacity = '0';
+        slide.style.zIndex = '0';
+        slide.style.transition = `opacity ${transitionDuration}ms ease-in-out`;
+      });
+      
+      // Show first slide
+      slides[0].style.opacity = '1';
+      slides[0].style.zIndex = '1';
+    }
+  
+    // Show specific slide with smooth transition
+    function showSlide(index) {
+      if (isTransitioning) return;
+      
+      isTransitioning = true;
+      
+      // Calculate new slide index with wrap-around
+      const newIndex = (index + slides.length) % slides.length;
+      
+      // Fade out current slide
+      slides[currentSlide].style.opacity = '0';
+      
+      // After fade out completes
+      setTimeout(() => {
+        // Reset z-index of outgoing slide
+        slides[currentSlide].style.zIndex = '0';
+        
+        // Prepare incoming slide
+        slides[newIndex].style.zIndex = '1';
+        
+        // Fade in new slide
+        setTimeout(() => {
+          slides[newIndex].style.opacity = '1';
+        }, 20);
+        
+        currentSlide = newIndex;
+        isTransitioning = false;
+      }, transitionDuration);
+    }
+  
+    // Event listeners for navigation
+    nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+    prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+  
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+    });
+  
+    // Auto-advance slides
+    let slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+  
+    // Pause on hover
+    const slider = document.querySelector('.hero-slider');
+    slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    slider.addEventListener('mouseleave', () => {
+      slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+    });
+  
+    // Initialize the slider
+    initSlider();
+  });
+</script> 
+
+<style>
+  .profile-icon {
+      color: #333;
+      font-size: 24px;
+      margin-left: 15px;
+      display: inline-block;
+      vertical-align: middle;
+      transition: all 0.3s ease;
+  }
+  
+  .profile-icon:hover {
+      color: #000;
+      transform: scale(1.1);
+  }
+  </style>
+
+</body>
+</html>

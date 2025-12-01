@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/styles.css">
+    <title>Contact Us</title>
+</head>
+
+<body class="contactus">
+
+    <nav class="navbar">
+        <!-- Left Side -->
+        <div class="nav-left">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+      
+            <!-- Destination Mega Menu -->
+            <li class="dropdown">
+              <a href="#">Destination</a>
+              <div class="dropdown-mega">
+                <div class="dropdown-left">
+                  <ul>
+                    <li><a href="beaches.html">Beaches</a></li>
+                    <li><a href="destination.html">Mountains</a></li>
+                    <li><a href="vallyes.html">Valleys</a></li>
+                    <li><a href="historical.html">Historical Places</a></li>
+                  </ul>
+                </div>
+      
+                <div class="dropdown-right">
+                  <h4>Top Attraction</h4>
+                  <div class="photo-cards">
+                    <div class="photo-card">
+                      <img src="assets/wadi-lajb3.jpg" alt="Wadi Lajb">
+                      <p>Wadi Lajb</p>
+                    </div>
+                    <div class="photo-card">
+                      <img src="assets/farsanIsland1.jpeg" alt="Farsan Island">
+                      <p>Farsan Island</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+      
+            <!-- Things To Do Mega Menu -->
+            <li class="dropdown">
+              <a href="#">Things To Do</a>
+              <div class="dropdown-mega">
+                <div class="dropdown-left">
+                  <ul>
+                    <li><a href="Festivals.html">Festivals and Events</a></li>
+                    <li><a href="activities.html">Activities</a></li>
+                    <li><a href="#">Restaurants & Cafes</a></li>
+                    <li><a href="shopping.html">Shopping</a></li>
+                    <li><a href="accomidations.html">Accommodation</a></li>
+                  </ul>
+                </div>
+                <div class="dropdown-right">
+                  <h4>Top Activities</h4>
+                  <div class="photo-cards">
+                    <div class="photo-card">
+                      <img src="assets/غوص.jpg" alt="diving">
+                      <p>Diving in Jazan</p>
+                    </div>
+                    <div class="photo-card">
+                      <img src="assets/hiking jizan.png" alt="hiking">
+                      <p>Hiking</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+      
+            <li><a href="#">Plan Your Trip</a></li>
+            <li><a href="Contactus.html">Contact Us</a></li>
+      
+            <!-- More Dropdown -->
+            <li class="dropdown">
+              <a href="#">More</a>
+              <ul class="dropdown-menu">
+                <li><a href="#">Useful Info</a></li>
+                <li><a href="FAQ.html">FAQs</a></li>
+              </ul>
+            </li>
+    
+          </ul>
+        </div>
+      
+        <!-- Right Side -->
+        <div class="nav-right">
+          <button class="lang-switch"> AR </button>
+          <button class="signup-btn" onclick="signup.html">Sign Up</button>
+        </div>
+      </nav>
+
+  <!--contact us section-->
+  <section class="contact-section-wrapper">
+  <section class="contact-container">
+    <h2>Contact Us</h2>
+    <p>If you have any questions, feel free to reach out to us!</p>
+
+    <form action="../php/process_contact.php" method="POST">
+        <div class="input-group">
+            <label for="name">Your Name</label>
+            <input  type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Type your message" required></textarea>
+        </div>
+
+        <button type="submit" class="send-btn">Send Message</button>
+    </form>
+</section>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if user is logged in (using localStorage for demo)
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const navRight = document.querySelector('.nav-right');
+        const signUpBtn = document.querySelector('.signup-btn');
+    
+        if (isLoggedIn) {
+            // Remove the Sign Up button
+            if (signUpBtn) signUpBtn.remove();
+            
+            // Create profile icon
+            const profileIcon = document.createElement('a');
+            profileIcon.href = 'profile.html';
+            profileIcon.className = 'profile-icon';
+            profileIcon.innerHTML = '<i class="fas fa-user-circle"></i>';
+            
+            // Add profile icon to navbar
+            navRight.insertBefore(profileIcon, navRight.querySelector('.lang-switch').nextSibling);
+        }
+    
+
+        if (signUpBtn) {
+            signUpBtn.onclick = function(e) {
+                e.preventDefault();
+                window.location.href = 'signup.html';
+            };
+        }
+    });
+    </script>
+    
+    <style>
+    .profile-icon {
+        color: #333;
+        font-size: 24px;
+        margin-left: 15px;
+        display: inline-block;
+        vertical-align: middle;
+        transition: all 0.3s ease;
+    }
+    
+    .profile-icon:hover {
+        color: #000;
+        transform: scale(1.1);
+    }
+    </style>
+    <script src="script/script.js"></script>
+</body>
+</html>

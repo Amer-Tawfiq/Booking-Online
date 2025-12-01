@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/styles.css">
+    <title><?= htmlspecialchars($dest['name'])?></title>
+</head>
+<body dest-details>
+    <div class="dest-details-container">
+        <h1 class="dest-details-header"><?= htmlspecialchars($dest['name']) ?></h1>
+        
+        <div class="dest-details-hero">
+            <img src="/images/destinations/<?= htmlspecialchars($dest['image']) ?>" alt="<?= htmlspecialchars($dest['name']) ?>">
+        </div>
+        
+        <div class="dest-details-grid">
+            <div class="dest-details-card dest-weather">
+                <h3>Current Weather</h3>
+                <div class="weather-data">
+                    <span class="temp">Loading...</span>
+                    <span class="condition"></span>
+                </div>
+                <p>Best time to visit: October to March</p>
+            </div>
+            
+            <div class="dest-details-card dest-location">
+                <h3>Location</h3>
+                <div class="dest-map">
+                    <iframe src="" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;"></iframe>
+                </div>
+                <p>Distance: <?= htmlspecialchars($dest['distance'] ?? 'N/A') ?></p>
+            </div>
+        </div>
+        
+        <div class="dest-content">
+            <h2>About <?= htmlspecialchars($dest['name']) ?></h2>
+            <p><?= nl2br(htmlspecialchars($dest['description'])) ?></p>
+            
+            <h3>Activities</h3>
+            <ul class="dest-activities">
+                <?php foreach ($dest['activities'] as $activity): ?>
+                    <li><?= htmlspecialchars($activity) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
+
+
+    <script>
+        // Dynamic Weather Loading
+        async function loadWeather() {
+            try {
+                const response = await fetch(`weather.php?id=<?= $destinationId ?>`);
+                const data = await response.json();
+                
+                if (data.temp) {
+                    document.querySelector('.temp').textContent = `${data.temp}°C`;
+                    document.querySelector('.condition').textContent = data.condition;
+                }
+            } catch (error) {
+                console.error('Error loading weather:', error);
+                // Fallback data
+                document.querySelector('.temp').textContent = '28°C';
+                document.querySelector('.condition').textContent = 'Sunny';
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', loadWeather);
+    </script>
+
+
+</body>
+</html>

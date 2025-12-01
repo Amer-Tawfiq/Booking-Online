@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/styles.css">
+    <title>Login</title>
+</head>
+<body class="login">
+    <!--navbar-->
+    <nav class="navbar">
+      <!-- Left Side -->
+      <div class="nav-left">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+    
+          <!-- Destination Mega Menu -->
+          <li class="dropdown">
+            <a href="#">Destination</a>
+            <div class="dropdown-mega">
+              <div class="dropdown-left">
+                <ul>
+                  <li><a href="beaches.html">Beaches</a></li>
+                  <li><a href="destination.html">Mountains</a></li>
+                  <li><a href="vallyes.html">Valleys</a></li>
+                  <li><a href="historical.html">Historical Places</a></li>
+                </ul>
+              </div>
+    
+              <div class="dropdown-right">
+                <h4>Top Attraction</h4>
+                <div class="photo-cards">
+                  <div class="photo-card">
+                    <img src="assets/wadi-lajb3.jpg" alt="Wadi Lajb">
+                    <p>Wadi Lajb</p>
+                  </div>
+                  <div class="photo-card">
+                    <img src="assets/farsanIsland1.jpeg" alt="Farsan Island">
+                    <p>Farsan Island</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+    
+          <!-- Things To Do Mega Menu -->
+          <li class="dropdown">
+            <a href="#">Things To Do</a>
+            <div class="dropdown-mega">
+              <div class="dropdown-left">
+                <ul>
+                  <li><a href="Festivals.html">Festivals and Events</a></li>
+                  <li><a href="activities.html">Activities</a></li>
+                  <li><a href="#">Restaurants & Cafes</a></li>
+                  <li><a href="shopping.html">Shopping</a></li>
+                  <li><a href="accomidations.html">Accommodation</a></li>
+                </ul>
+              </div>
+              <div class="dropdown-right">
+                <h4>Top Activities</h4>
+                <div class="photo-cards">
+                  <div class="photo-card">
+                    <img src="assets/غوص.jpg" alt="diving">
+                    <p>Diving in Jazan</p>
+                  </div>
+                  <div class="photo-card">
+                    <img src="assets/hiking jizan.png" alt="hiking">
+                    <p>Hiking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+    
+          <li><a href="#">Plan Your Trip</a></li>
+          <li><a href="Contactus.html">Contact Us</a></li>
+    
+          <!-- More Dropdown -->
+          <li class="dropdown">
+            <a href="#">More</a>
+            <ul class="dropdown-menu">
+              <li><a href="#">Useful Info</a></li>
+              <li><a href="FAQ.html">FAQs</a></li>
+            </ul>
+          </li>
+  
+        </ul>
+      </div>
+    
+      <!-- Right Side -->
+      <div class="nav-right">
+        <button class="lang-switch"> AR </button>
+        <button class="signup-btn" onclick="signup.html">Sign Up</button>
+      </div>
+    </nav>
+
+
+<section class="login-section-wrapper">
+<section class="login-section">
+    <h2>Login</h2>
+    <form id="login-form" action="../php/login.php" method="post">
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <p class="redirect-text">Don't have an account? <a href="signup.html">Create a new account</a></p>
+    </form>
+</section>
+</section>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get form elements
+        const loginForm = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.querySelector('.login-btn');
+        
+        // Create error message element
+        const errorElement = document.createElement('div');
+        errorElement.className = 'error-message';
+        loginForm.insertBefore(errorElement, loginForm.firstChild);
+        
+        // Add input validation on blur
+        emailInput.addEventListener('blur', validateEmail);
+        passwordInput.addEventListener('blur', validatePassword);
+        
+        // Form submission handler
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate inputs
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            
+            if (!isEmailValid || !isPasswordValid) {
+                return;
+            }
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            errorElement.textContent = '';
+            
+            try {
+                // Simulate API call (replace with actual fetch to your backend)
+                const response = await mockLoginApiCall(
+                    emailInput.value.trim(), 
+                    passwordInput.value.trim()
+                );
+                
+                if (response.success) {
+                    // Store user token if available (for actual implementation)
+                    if (response.token) {
+                        localStorage.setItem('authToken', response.token);
+                    }
+                    
+                    // Redirect to dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    showError(response.message || 'Login failed. Please try again.');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again later.');
+                console.error('Login error:', error);
+            } finally {
+                // Reset button state
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        });
+        
+        // Validation functions
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                setInvalid(emailInput, 'Email is required');
+                return false;
+            }
+            
+            if (!emailRegex.test(email)) {
+                setInvalid(emailInput, 'Please enter a valid email');
+                return false;
+            }
+            
+            setValid(emailInput);
+            return true;
+        }
+        
+        function validatePassword() {
+            const password = passwordInput.value.trim();
+            
+            if (!password) {
+                setInvalid(passwordInput, 'Password is required');
+                return false;
+            }
+            
+            if (password.length < 6) {
+                setInvalid(passwordInput, 'Password must be at least 6 characters');
+                return false;
+            }
+            
+            setValid(passwordInput);
+            return true;
+        }
+        
+        // Helper functions
+        function setInvalid(input, message) {
+            input.style.borderColor = '#ff3333';
+            showError(message);
+        }
+        
+        function setValid(input) {
+            input.style.borderColor = '#ddd';
+        }
+        
+        function showError(message) {
+            errorElement.textContent = message;
+            errorElement.style.color = '#ff3333';
+        }
+        
+        // Mock API function (replace with actual fetch in production)
+        function mockLoginApiCall(email, password) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    // This is just for demonstration
+                    // In real app, this would be a fetch() call to your backend
+                    if (email === 'test@example.com' && password === 'password123') {
+                        resolve({
+                            success: true,
+                            token: 'mock-auth-token-12345',
+                            message: 'Login successful'
+                        });
+                    } else {
+                        resolve({
+                            success: false,
+                            message: 'Invalid email or password'
+                        });
+                    }
+                }, 1000); // Simulate network delay
+            });
+        }
+    });
+    </script>
+    
+    <style>
+    .error-message {
+        color: #ff3333;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 14px;
+        min-height: 18px;
+    }
+    
+    .input-group input.invalid {
+        border-color: #ff3333 !important;
+    }
+    
+    .login-btn:disabled {
+        background-color: #cccccc !important;
+        cursor: not-allowed;
+    }
+
+    .profile-icon {
+      color: #333;
+      font-size: 24px;
+      margin-left: 15px;
+      display: inline-block;
+      vertical-align: middle;
+      transition: all 0.3s ease;
+  }
+  
+  .profile-icon:hover {
+      color: #000;
+      transform: scale(1.1);
+  }
+
+    
+    </style>
+
+  <script src="script/script.js"></script>
+</body>
+</html>
